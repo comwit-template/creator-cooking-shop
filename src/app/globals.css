@@ -1633,14 +1633,38 @@
 
   /* 보면서 담기: 영상이 화면을 채우고, 바로 아래에서 그 단계의 상품을 켜고 끈다. */
   .ls-watch {
+    --play: clamp(400px, calc(100svh - 212px), 177.78vw);
+    position: relative;
     display: block;
     padding: 0;
+  }
+  /* 이 줄이 화면 위로 나가면 뒤로 단추 뒤를 바탕색 막대로 채운다. 영상 아래쪽 글자(최대 240px)와 막대 높이만큼 앞선 자리다. */
+  .ls-bar-line {
+    position: absolute;
+    top: calc(var(--play) - 308px - env(safe-area-inset-top));
+    width: 1px;
+    height: 1px;
+  }
+  [data-slot="floating-back-button"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--app-safe-area-top, env(safe-area-inset-top)) + 68px);
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+    transform: translateY(-100%);
+    transition: transform var(--duration-slow, 0.3s) ease-out;
+  }
+  .ls-night:has(.ls-watch-page[data-past])
+    > [data-slot="floating-back-button"]:not(:has([data-state="hidden"]))::before {
+    pointer-events: auto;
+    transform: none;
   }
   .ls-player {
     position: relative;
     top: 0;
     width: 100%;
-    height: clamp(400px, calc(100svh - 212px), 177.78vw);
+    height: var(--play);
     aspect-ratio: auto;
   }
   .ls-player .ls-reel-bar {

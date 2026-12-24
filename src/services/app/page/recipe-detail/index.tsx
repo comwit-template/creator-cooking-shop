@@ -52,6 +52,17 @@ function Watch({ recipe }: { recipe: RecipeView }) {
   const { isMobile } = useMobile();
   const player = useRef<PlayerHandle>(null);
   const [step, setStep] = useState(0);
+  // 영상의 글자가 뒤로 단추에 닿기 전에 단추 뒤를 채워, 내려도 글자를 가리지 않게 한다.
+  const barLine = useRef<HTMLSpanElement>(null);
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    if (!isMobile || !barLine.current) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setPast(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+    );
+    observer.observe(barLine.current);
+    return () => observer.disconnect();
+  }, [isMobile]);
   const current = recipe.steps[Math.min(step, recipe.steps.length - 1)];
   const using = recipe.goods.filter(({ id }) =>
     current.productIds.includes(id),
@@ -90,7 +101,11 @@ function Watch({ recipe }: { recipe: RecipeView }) {
     </section>
   );
   return (
-    <main className="ls-watch-page" data-mobile={isMobile || undefined}>
+    <main
+      className="ls-watch-page"
+      data-mobile={isMobile || undefined}
+      data-past={(isMobile && past) || undefined}
+    >
       <div className="ls-watch">
         <Player
           ref={player}
@@ -99,9 +114,12 @@ function Watch({ recipe }: { recipe: RecipeView }) {
           onStep={setStep}
         />
         {isMobile && (
-          <Link href="/cart" className="ls-watch-cart" aria-label={text.cart}>
-            <HandbagIcon />
-          </Link>
+          <>
+            <span ref={barLine} className="ls-bar-line" aria-hidden="true" />
+            <Link href="/cart" className="ls-watch-cart" aria-label={text.cart}>
+              <HandbagIcon />
+            </Link>
+          </>
         )}
         {isMobile && goods}
         <section className="ls-steps">
