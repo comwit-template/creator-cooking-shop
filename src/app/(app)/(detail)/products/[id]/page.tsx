@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { entityId } from "@/lib/commerce";
+import { buildMetadata } from "@/lib/seo";
 import { sampleCatalog } from "@/lib/sample-shop";
 import { sampleShop } from "@/lib/shop-mode";
 import { storefrontText } from "@/lib/ui-text";
@@ -31,7 +32,7 @@ async function findProduct(id: string) {
   }
 }
 
-// 공유 미리보기는 상품명·소개 첫 문단·첫 사진. 없는 상품은 noindex. seo-optimize 스킬이 buildMetadata·JSON-LD 로 확장한다.
+// 공유 미리보기는 상품명·소개 첫 문단·첫 사진. 없는 상품은 noindex.
 export async function generateMetadata({
   params,
 }: {
@@ -47,17 +48,12 @@ export async function generateMetadata({
   const description =
     product.description.split(/\n{2,}/)[0]?.slice(0, 160) || undefined;
   const image = product.images[0];
-  return {
+  return buildMetadata({
     title: product.name,
     description,
-    openGraph: {
-      title: product.name,
-      description,
-      images: image
-        ? [{ url: image.url, width: image.width, height: image.height }]
-        : undefined,
-    },
-  };
+    path: "/products/" + id,
+    ogImage: image ? { ...image, alt: product.name } : undefined,
+  });
 }
 
 export default function Page() {

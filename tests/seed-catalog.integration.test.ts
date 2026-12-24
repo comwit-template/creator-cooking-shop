@@ -27,6 +27,7 @@ import { samplePhotos, seedCatalog } from "../scripts/seed/catalog";
 import { catalogRepository, storefrontRepository } from "@/server/repository";
 import { presentProduct } from "@/server/commerce/presenters";
 import { find } from "@/services/app/api/storefront/actions/find";
+import { findAll as findRecipes } from "@/services/app/api/recipes/actions/find-all";
 import { storefrontSchema } from "@/lib/storefront";
 
 let dir: string;
@@ -78,7 +79,7 @@ async function visible(view: unknown) {
   let text = JSON.stringify(view).replaceAll(STORED, "/sample/");
   for (const [id, slug] of slugs) text = text.replaceAll(id, slug);
   return JSON.parse(text, (key, value) =>
-    ["width", "height", "createdLabel"].includes(key) ? undefined : value,
+    ["width", "height", "thumb", "createdLabel"].includes(key) ? undefined : value,
   );
 }
 const allProducts = async () =>
@@ -91,9 +92,10 @@ const allProducts = async () =>
   ).items;
 
 it("moves the whole sample shop so the live screens show the same content", async () => {
-  const { products, home } = sampleData;
+  const { products, home, recipes } = sampleData;
   expect(await seedCatalog(await uploaded())).toEqual({
     added: products.length,
+    recipesAdded: recipes.length,
     homeKept: false,
   });
   // 배너, 진열, 카테고리, 순서, 상세페이지, 가격, 재고, 연결 주소까지 모두 같아야 한다.
@@ -101,6 +103,11 @@ it("moves the whole sample shop so the live screens show the same content", asyn
   expect(await visible((await allProducts()).map(presentProduct))).toEqual(
     await visible(products),
   );
+  // 레시피는 순서, 단계, 시작 초, 단계마다 쓰는 상품까지 같다. id 는 새로 생기므로 slug 로 맞춘다.
+  const moved = await findRecipes({ page: 1, limit: 100 });
+  expect(
+    await visible(moved.items.map((recipe) => ({ ...recipe, id: recipe.slug }))),
+  ).toEqual(await visible(recipes));
   // 옮긴 홈을 관리자에서 그대로 다시 저장할 수 있어야 한다.
   const saved = storefrontSchema.parse(
     JSON.parse((await storefrontRepository.find())!),
@@ -120,7 +127,11 @@ it("keeps the owner's edits, category photos and stock when it runs again", asyn
   // 사진을 보내지 않으면 저장된 사진을 그대로 둔다.
   await catalogRepository.saveCategory({ id, slug, name: name + "!" }, "owner");
 
-  expect(await seedCatalog(photos)).toEqual({ added: 0, homeKept: true });
+  expect(await seedCatalog(photos)).toEqual({
+    added: 0,
+    recipesAdded: 0,
+    homeKept: true,
+  });
   const [edited] = await allProducts();
   expect(edited.name).toBe("주인이 고친 상품");
   expect(edited.skus.map((sku) => sku.onHand)).toEqual(

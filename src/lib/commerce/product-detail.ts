@@ -8,6 +8,8 @@ const cell = z.string().trim().max(40);
  * 모든 칸은 비워 둘 수 있고, 비운 칸은 화면에 나오지 않는다.
  */
 export const productDetailSchema = z.object({
+  /** 협찬·제휴 표시(예: 광고 · 제품을 받았어요). 상품 이름 옆에 나오고 비우면 나오지 않는다. */
+  sponsor: z.string().trim().max(40).default(""),
   /** 큰 사진과 짧은 글. 위에서부터 이어진다. */
   scenes: z
     .array(

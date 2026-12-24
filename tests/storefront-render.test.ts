@@ -1,60 +1,60 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
-import type { StorefrontView } from "@/lib/storefront";
+import { sampleData } from "@/lib/sample-shop";
+import { emptyStorefront, type StorefrontView } from "@/lib/storefront";
 const state = vi.hoisted(() => ({
-  home: {
-    name: "Shop",
-    banners: [],
-    collections: [],
-    categories: [],
-  } as StorefrontView,
+  home: null as StorefrontView | null,
+  recipes: [] as unknown[],
 }));
 vi.mock("@/services/app/state/catalog", () => ({
   useCatalog: (select: (state: unknown) => unknown) =>
     select({ home: { suspend: () => ({ data: state.home }) } }),
 }));
+vi.mock("@/services/app/state/recipes", () => ({
+  RECIPES_FIRST: { page: 1, limit: 12 },
+  useRecipes: (select: (state: unknown) => unknown) =>
+    select({ list: { suspend: () => ({ data: { items: state.recipes } }) } }),
+}));
 import { HomeContent } from "@/services/app/page/home/content";
-it("puts administrator banners before the real shopping content and omits the banner container when absent", () => {
-  state.home = {
-    name: "Shop",
-    banners: [
-      {
-        image: { url: "/test-banner.webp", width: 1200, height: 600 },
-        alt: "Registered banner",
-        href: "/products",
-        enabled: true,
-      },
-    ],
-    collections: [],
-    categories: [
-      {
-        id: "category",
-        name: "Registered category",
-        slug: "category",
-        image: null,
-      },
-    ],
-  };
-  const render = () =>
-    renderToStaticMarkup(
-      createElement(HomeContent, {
-        newArrivals: createElement(
-          "section",
-          { "data-testid": "products" },
-          "Products",
-        ),
-      }),
-    );
-  const html = render();
-  expect(html.indexOf('aria-label="스토어 배너"')).toBeLessThan(
-    html.indexOf('aria-label="상품 카테고리"'),
+
+const category = { id: "c", name: "Category", slug: "c", image: null };
+const render = () =>
+  renderToStaticMarkup(
+    createElement(HomeContent, {
+      newArrivals: createElement("div", { "data-testid": "products" }),
+    }),
   );
-  expect(html).toContain('alt="Registered banner"');
-  expect(html).toContain('href="/products"');
-  state.home.banners = [];
-  const empty = render();
-  expect(empty).not.toContain("shop-banners");
-  expect(empty).not.toContain("<img");
-  expect(empty).toContain('data-testid="products"');
+
+it("puts the recipe film first with four goods of the first recipe, then the products", () => {
+  state.home = { ...sampleData.home, categories: [category] };
+  state.recipes = sampleData.recipes;
+  const html = render();
+  const [first] = sampleData.recipes;
+  expect(html.indexOf('aria-label="레시피 필름"')).toBeLessThan(
+    html.indexOf('data-testid="products"'),
+  );
+  expect(html).toContain(`<h1>${first.title}</h1>`);
+  const goods = html.slice(html.indexOf("ls-film-goods"));
+  expect(
+    [...goods.matchAll(/href="\/products\/([^"]+)"/g)]
+      .slice(0, 4)
+      .map((match) => match[1]),
+  ).toEqual(first.goods.slice(0, 4).map((good) => good.id));
+});
+
+it("leaves out the film, banners and introduction when there is nothing to show", () => {
+  state.home = {
+    ...emptyStorefront(),
+    name: "Shop",
+    collections: [],
+    categories: [],
+  };
+  state.recipes = [];
+  const html = render();
+  expect(html).not.toContain("ls-film");
+  expect(html).not.toContain("ls-banner");
+  expect(html).not.toContain("ls-about");
+  expect(html).not.toContain("<img");
+  expect(html).toContain('data-testid="products"');
 });

@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { Suspense, useState } from "react";
 import { keepPreviousKey } from "@/lib/state";
 import { useCatalog } from "@/services/app/state/catalog";
 import { useMobile } from "@comwit/ui";
+import { UsedIn } from "./used-in";
+import { Gallery } from "./gallery";
 import { Purchase } from "./purchase";
 import { Story } from "./story";
 import { ProductNotFound } from "./not-found";
@@ -31,7 +33,6 @@ export default function ProductDetail({
     detail: state.detail.suspend(productId ?? keepPreviousKey),
     actions: state.actions,
   }));
-  const gallery = useRef<HTMLDivElement>(null);
   // 옵션을 고르면 관리자에서 연결한 사진을 맨 앞에 둔다.
   const [chosen, setChosen] = useState<string>();
   const product = catalog.detail.data;
@@ -53,40 +54,36 @@ export default function ProductDetail({
           ({ value, image }) =>
             image && sku.options.some((option) => option.value === value),
         )?.image;
-        if (!photo) return;
-        setChosen(photo);
-        gallery.current?.scrollTo({ left: 0 });
+        if (photo) setChosen(photo);
       }}
     />
   );
-  const images = product.images.toSorted(
-    (a, b) => Number(b.url === chosen) - Number(a.url === chosen),
-  );
+  // 고르지 않은 색의 사진은 빼고, 고른 색을 맨 앞에 둔다.
+  const swatches = product.detail.swatches.flatMap(({ image }) => image ?? []);
+  const shown = chosen ?? swatches[0];
+  const images = product.images
+    .filter(({ url }) => url === shown || !swatches.includes(url))
+    .toSorted((a, b) => Number(b.url === shown) - Number(a.url === shown));
   return (
     <main
       aria-busy={catalog.detail.isPartial}
       className="shop-detail"
       data-mobile={isMobile || undefined}
     >
-      <div className="shop-gallery" ref={gallery}>
-        {images.map((image, index) => (
-          <img
-            key={image.url}
-            src={image.url}
-            width={image.width}
-            height={image.height}
-            alt={`${product.name} ${index + 1}`}
-            loading={index === 0 ? "eager" : "lazy"}
-          />
-        ))}
-      </div>
+      <Gallery key={chosen} name={product.name} images={images} />
       <section className="shop-product-info">
         <h1>{product.name}</h1>
+        {product.detail.sponsor && (
+          <p className="ls-sponsor">{product.detail.sponsor}</p>
+        )}
         <p className="shop-price">{product.priceLabel}</p>
         <p className="shop-description">{product.description}</p>
         {!isMobile && purchase}
       </section>
       <Story detail={product.detail} />
+      <Suspense fallback={null}>
+        <UsedIn productId={product.id} />
+      </Suspense>
       {isMobile && purchase}
     </main>
   );

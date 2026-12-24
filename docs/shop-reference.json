@@ -1,6 +1,6 @@
 {
   "schemaFiles": {
-    "src/server/db/schema.ts": "877c8095acbef5491562a287b5f31f0db19685360e9e2880bb3322a9fabbb6ff",
+    "src/server/db/schema.ts": "2381db2a809f5e914fc59321a957dd5ea7e7c58844110c4260c39f0f29a00f58",
     "src/server/db/plugin/auth/app-schema.ts": "fa15cb45aa66a18b06a5cdd61e5eb8622b79936ca25a1e2473823ddf3169293f",
     "src/server/db/plugin/auth/admin-schema.ts": "9a8361b999bf993723dc1ba8d0587b0d09214523186607164a24097afb4c9f83"
   },
@@ -1966,6 +1966,190 @@
       ]
     },
     {
+      "name": "recipe_products",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "recipe_id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "name": "recipe_products_recipe_id_recipes_id_fk",
+          "columns": [
+            "recipe_id"
+          ],
+          "targetTable": "recipes",
+          "targetColumns": [
+            "id"
+          ]
+        },
+        {
+          "name": "recipe_products_product_id_products_id_fk",
+          "columns": [
+            "product_id"
+          ],
+          "targetTable": "products",
+          "targetColumns": [
+            "id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "recipe_products_uq",
+          "unique": true,
+          "columns": [
+            "recipe_id",
+            "product_id"
+          ]
+        },
+        {
+          "name": "recipe_products_product_idx",
+          "unique": false,
+          "columns": [
+            "product_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recipes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "summary",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "minutes",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "servings",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "cover",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "video",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "steps",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "groceries",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "integer",
+          "nullable": true,
+          "primaryKey": false
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        {
+          "name": "recipes_slug_uq",
+          "unique": true,
+          "columns": [
+            "slug"
+          ]
+        },
+        {
+          "name": "recipes_list_idx",
+          "unique": false,
+          "columns": [
+            "deleted_at",
+            "status",
+            "position"
+          ]
+        },
+        {
+          "name": "recipes_admin_idx",
+          "unique": false,
+          "columns": [
+            "deleted_at",
+            "position"
+          ]
+        }
+      ]
+    },
+    {
       "name": "refund_items",
       "columns": [
         {
@@ -2626,12 +2810,17 @@
       "intercepted": false
     },
     {
+      "file": "src/app/(admin)/admin/(dashboard)/recipes/page.tsx",
+      "path": "/admin/recipes",
+      "intercepted": false
+    },
+    {
       "file": "src/app/(admin)/admin/(dashboard)/settings/page.tsx",
       "path": "/admin/settings",
       "intercepted": false
     },
     {
-      "file": "src/app/(app)/(top-level)/cart/page.tsx",
+      "file": "src/app/(app)/(detail)/cart/page.tsx",
       "path": "/cart",
       "intercepted": false
     },
@@ -2663,6 +2852,16 @@
     {
       "file": "src/app/(app)/(detail)/products/[id]/page.tsx",
       "path": "/products/[id]",
+      "intercepted": false
+    },
+    {
+      "file": "src/app/(app)/(top-level)/recipes/page.tsx",
+      "path": "/recipes",
+      "intercepted": false
+    },
+    {
+      "file": "src/app/(app)/(detail)/recipes/[id]/page.tsx",
+      "path": "/recipes/[id]",
       "intercepted": false
     },
     {

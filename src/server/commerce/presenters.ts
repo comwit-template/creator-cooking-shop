@@ -14,6 +14,9 @@ import {
   type PaymentView,
   type Address,
   type SkuOption,
+  recipeProductIds,
+  withGoods,
+  type RecipeView,
 } from "@/lib/commerce";
 import type { ImageAsset } from "@/lib/image";
 import type {
@@ -22,8 +25,9 @@ import type {
   skus,
   orders,
   payments,
+  recipes,
 } from "@/server/db/schema";
-import type { orderRepository } from "@/server/repository";
+import { catalogRepository, type orderRepository } from "@/server/repository";
 
 const labels: Record<string, string> = {
   draft: "초안",
@@ -114,6 +118,38 @@ export function presentProduct(
     createdLabel: kstCompactDateTime(product.createdAt),
   };
 }
+const parseRecipe = (
+  recipe: typeof recipes.$inferSelect,
+): Omit<RecipeView, "goods"> => ({
+  id: recipe.id,
+  slug: recipe.slug,
+  title: recipe.title,
+  summary: recipe.summary,
+  status: recipe.status,
+  position: recipe.position,
+  minutes: recipe.minutes,
+  servings: recipe.servings,
+  cover: JSON.parse(recipe.cover),
+  video: recipe.video,
+  steps: JSON.parse(recipe.steps),
+  groceries: JSON.parse(recipe.groceries),
+});
+/** 레시피 여러 개에 지금 파는 상품을 한 번의 조회로 붙인다. */
+export async function presentRecipes(
+  rows: (typeof recipes.$inferSelect)[],
+): Promise<RecipeView[]> {
+  const parsed = rows.map(parseRecipe);
+  const found = await catalogRepository.findActiveByIds(
+    parsed.flatMap((recipe) => recipeProductIds(recipe.steps)),
+  );
+  const products = new Map(
+    found.map((product) => [product.id, presentProduct(product)]),
+  );
+  return parsed.map((recipe) => withGoods(recipe, products));
+}
+/** 관리자 수정 화면용. 내린 상품도 단계에 그대로 남긴다. */
+export const presentRecipeDraft = (recipe: typeof recipes.$inferSelect) =>
+  parseRecipe(recipe);
 export function presentOrder(order: typeof orders.$inferSelect): OrderSummary {
   return {
     id: order.id,

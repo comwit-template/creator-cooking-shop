@@ -1,8 +1,13 @@
+@import "@fontsource-variable/hahmlet/index.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
 @font-face {
   font-family: "Pretendard";
   src: url("../src/app/fonts/PretendardVariable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
+}
+:root {
+  --font-pretendard: "Pretendard";
 }
 body {
   font-family: "Pretendard", sans-serif;

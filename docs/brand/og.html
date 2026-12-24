@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 한 줄, 사진을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Latin;
+    src: url("../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-italic.woff2");
+    font-weight: 200 900;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: Pretendard;
+    src: url("../../src/app/fonts/PretendardVariable.woff2");
+    font-weight: 45 920;
+  }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #23271a;
+    color: #f1e9d8;
+  }
+  h1 {
+    position: absolute;
+    left: 54px;
+    bottom: 124px;
+    margin: 0;
+    font: italic 200 132px/0.92 Latin;
+    letter-spacing: -0.045em;
+  }
+  p {
+    position: absolute;
+    left: 62px;
+    bottom: 46px;
+    margin: 0;
+    color: #cdc6b0;
+    font: 400 22px Pretendard;
+    letter-spacing: -0.02em;
+  }
+  img {
+    position: absolute;
+    right: 232px;
+    width: 354px;
+    height: 630px;
+    object-fit: cover;
+  }
+  img + img {
+    right: -14px;
+    top: 98px;
+    width: 242px;
+    height: 430px;
+    opacity: 0.7;
+  }
+</style>
+<img src="../../public/sample/r-tomato-eggs.webp" />
+<img src="../../public/sample/r-lemon-chicken.webp" />
+<h1>Late<br />Supper</h1>
+<p>레시피를 보면서 담는 도구와 재료</p>

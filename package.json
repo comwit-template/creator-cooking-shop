@@ -37,6 +37,8 @@
     "@brrrd/adapter": "^0.2.1",
     "@comwit/state": "2.8.1",
     "@comwit/ui": "0.13.0",
+    "@fontsource-variable/hahmlet": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@gsap/react": "^2.1.1",
     "@hookform/resolvers": "^5.2.2",
     "@libsql/client": "^0.17.4",

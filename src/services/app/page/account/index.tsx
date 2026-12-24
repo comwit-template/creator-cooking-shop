@@ -11,15 +11,17 @@ export default function Account() {
     actions: s.actions,
   }));
   return (
-    <AppScreen bar="tab" title="내 계정">
+    <AppScreen>
       <main className="shop-section">
         <h1 className="shop-page-title">내 계정</h1>
         {user.me ? (
           <div className="space-y-6">
             <p>{user.me.name}</p>
-            <Button asChild>
+            <nav aria-label="내 계정 메뉴" className="ls-menu">
               <Link href="/account/orders">주문 내역</Link>
-            </Button>
+              <Link href="/cart">장바구니</Link>
+              <Link href="/recipes">레시피</Link>
+            </nav>
             {sampleShop ? (
               <p className="text-body-sm text-soft-foreground">
                 견본 상점이라 로그인 없이 볼 수 있어요. 주문은 이 브라우저에만

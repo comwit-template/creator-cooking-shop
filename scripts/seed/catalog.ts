@@ -3,6 +3,7 @@ import type { ImageAsset } from "../../src/lib/image";
 import { sampleData } from "../../src/lib/sample-shop";
 import {
   catalogRepository,
+  recipeRepository,
   storefrontRepository,
 } from "../../src/server/repository";
 
@@ -10,21 +11,29 @@ export const SEED_OWNER = "sample-seed";
 
 /** 견본 상점이 쓰는 사진 파일. 키는 `/sample/mug.svg` 같은 화면 주소다. */
 export function samplePhotos(): Record<string, string> {
-  const { products, categories, home } = sampleData;
+  const { products, categories, home, recipes } = sampleData;
   const images = [
     ...products.flatMap(({ images, detail }) => [
       ...images,
       ...detail.scenes.map((scene) => scene.image),
     ]),
     ...categories.flatMap((category) => category.image ?? []),
-    ...home.banners.map((banner) => banner.image),
+    ...home.banners.flatMap((banner) => [
+      banner.image,
+      ...(banner.mobileImage ? [banner.mobileImage] : []),
+    ]),
+    ...home.about.images,
     ...home.collections.flatMap((section) => section.image ?? []),
+    ...recipes.flatMap(({ cover, steps }) => [
+      cover,
+      ...steps.map((step) => step.image),
+    ]),
   ];
   return Object.fromEntries(images.map(({ url }) => [url, "public" + url]));
 }
 
 /**
- * 견본 카테고리·상품·상세페이지·재고·홈 진열을 DB 로 옮긴다. 중간에 멈춰도 다시 실행하면 없는 것만 채운다.
+ * 견본 카테고리·상품·상세페이지·재고·레시피·홈 진열을 DB 로 옮긴다. 중간에 멈춰도 다시 실행하면 없는 것만 채운다.
  * 이미 있는 카테고리와 상품, 저장한 홈 진열은 덮지 않는다.
  */
 export async function seedCatalog(photos: Record<string, ImageAsset>) {
@@ -108,28 +117,58 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
     }
   }
 
+  // 이미 있는 레시피는 덮지 않는다. 순서는 견본에 적은 대로 넣는다.
+  const recipeSlugs = new Set<string>();
+  for (let page = 1; ; page++) {
+    const saved = await recipeRepository.findAll(
+      { search: "", status: "" },
+      { page, limit: 100 },
+    );
+    for (const { slug } of saved.items) recipeSlugs.add(slug);
+    if (page >= saved.totalPages) break;
+  }
+  let recipesAdded = 0;
+  for (const { id: _id, goods: _goods, ...recipe } of sampleData.recipes) {
+    if (recipeSlugs.has(recipe.slug)) continue;
+    await recipeRepository.save(
+      {
+        ...recipe,
+        cover: uploaded(recipe.cover),
+        steps: recipe.steps.map((step) => ({
+          ...step,
+          image: uploaded(step.image),
+          productIds: step.productIds.map((slug) => productIds.get(slug)!),
+        })),
+      },
+      SEED_OWNER,
+    );
+    recipesAdded += 1;
+  }
+
   const homeKept = Boolean(await storefrontRepository.find());
+  // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
+  const link = (href: string) =>
+    href
+      .replace(/(?<=\?category=).+$/, (slug) => categoryIds.get(slug) ?? slug)
+      .replace(/(?<=^\/products\/).+$/, (slug) => productIds.get(slug) ?? slug);
+  const saved = (products: { slug: string }[]) =>
+    products.flatMap((product) => productIds.get(product.slug) ?? []);
   if (!homeKept)
     await storefrontRepository.save({
       banners: home.banners.map((banner) => ({
         ...banner,
         image: uploaded(banner.image),
-        // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
-        href: banner.href
-          .replace(
-            /(?<=\?category=).+$/,
-            (slug) => categoryIds.get(slug) ?? slug,
-          )
-          .replace(
-            /(?<=^\/products\/).+$/,
-            (slug) => productIds.get(slug) ?? slug,
-          ),
+        ...(banner.mobileImage
+          ? { mobileImage: uploaded(banner.mobileImage) }
+          : {}),
+        href: link(banner.href),
       })),
+      about: { ...home.about, images: home.about.images.map(uploaded) },
       collections: home.collections.map(({ title, image, products }) => ({
         title,
         ...(image ? { image: uploaded(image) } : {}),
-        productIds: products.flatMap((p) => productIds.get(p.slug) ?? []),
+        productIds: saved(products),
       })),
     });
-  return { added, homeKept };
+  return { added, recipesAdded, homeKept };
 }

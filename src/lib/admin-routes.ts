@@ -15,6 +15,7 @@ export const INTERNAL_ADMIN_AUTH_BASE_PATH = `${INTERNAL_ADMIN_BASE_PATH}/api/au
 export const adminRoutes = {
   dashboard: ADMIN_BASE_PATH,
   products: `${ADMIN_BASE_PATH}/products`,
+  recipes: `${ADMIN_BASE_PATH}/recipes`,
   inventory: `${ADMIN_BASE_PATH}/inventory`,
   orders: `${ADMIN_BASE_PATH}/orders`,
   payments: `${ADMIN_BASE_PATH}/payments`,

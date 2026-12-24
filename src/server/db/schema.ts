@@ -58,6 +58,48 @@ export const products = sqliteTable(
   ],
 );
 
+/** 레시피. 단계마다 쓰는 상품은 `steps` 에 있고, `recipe_products` 는 상품에서 레시피를 찾는 길이다. */
+export const recipes = sqliteTable(
+  "recipes",
+  {
+    id: id(),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull().default(""),
+    status: text("status", { enum: ["draft", "active"] })
+      .notNull()
+      .default("draft"),
+    position: integer("position").notNull().default(0),
+    minutes: integer("minutes").notNull(),
+    servings: integer("servings").notNull(),
+    cover: text("cover").notNull(),
+    video: text("video").notNull().default(""),
+    steps: text("steps").notNull(),
+    groceries: text("groceries").notNull().default("[]"),
+    ...timestamps(),
+  },
+  (t) => [
+    uniqueIndex("recipes_slug_uq").on(t.slug),
+    index("recipes_list_idx").on(t.deletedAt, t.status, t.position),
+    index("recipes_admin_idx").on(t.deletedAt, t.position),
+  ],
+);
+export const recipeProducts = sqliteTable(
+  "recipe_products",
+  {
+    id: id(),
+    recipeId: text("recipe_id")
+      .notNull()
+      .references(() => recipes.id),
+    productId: text("product_id")
+      .notNull()
+      .references(() => products.id),
+  },
+  (t) => [
+    uniqueIndex("recipe_products_uq").on(t.recipeId, t.productId),
+    index("recipe_products_product_idx").on(t.productId),
+  ],
+);
 export const skus = sqliteTable(
   "skus",
   {

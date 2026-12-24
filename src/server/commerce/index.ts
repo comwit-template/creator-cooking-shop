@@ -27,6 +27,8 @@ export {
   presentNotification,
   presentCategory,
   presentProduct,
+  presentRecipeDraft,
+  presentRecipes,
   presentSku,
   presentOrder,
   presentOrderDetail,

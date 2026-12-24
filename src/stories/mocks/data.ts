@@ -5,6 +5,7 @@ import type {
   MovementView,
   NotificationView,
   ProductView,
+  RecipeView,
   OrderView,
   PaymentView,
   CustomerView,
@@ -25,6 +26,7 @@ export type MockData = {
   storefront: StorefrontInput;
   products: ProductView[];
   categories: CategoryView[];
+  recipes: Omit<RecipeView, "goods">[];
   orders: OrderView[];
   payments: PaymentView[];
   customers: CustomerView[];
@@ -49,6 +51,7 @@ export function createMockData(): MockData {
   return structuredClone({
     products: [product],
     categories: [],
+    recipes: [],
     orders: [order],
     payments: [payment],
     customers: [customer],

@@ -31,6 +31,7 @@ const { products, categories, home } = sampleData;
 
 it("links every banner, section, category and swatch to something that exists", async () => {
   const links = [
+    "/recipes",
     "/products",
     ...categories.map((category) => "/products?category=" + category.id),
     ...products.map((product) => "/products/" + product.id),

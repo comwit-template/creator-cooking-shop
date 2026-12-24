@@ -1,5 +1,6 @@
 import { action } from "@comwit/state";
 import { cart as api } from "../../source";
+import { notInCart } from "@/lib/commerce";
 import { mutate } from "@/lib/commerce-state";
 import { cart } from "../model";
 import type { CartActions } from "../types";
@@ -22,6 +23,25 @@ export const manageActions = action<CartActions>(({ state }) => {
           error instanceof Error ? error.message : "담지 못했습니다.";
         return false;
       } finally {
+        this.model.isSaving = false;
+      }
+    }
+    async addAll(skuIds: string[]) {
+      if (this.model.isSaving || !skuIds.length) return false;
+      this.model.isSaving = true;
+      this.model.error = null;
+      try {
+        const current = await api.find();
+        for (const skuId of notInCart(skuIds, current.items))
+          await api.setQuantity(skuId, 1);
+        return true;
+      } catch (error) {
+        this.model.error =
+          error instanceof Error ? error.message : "담지 못했습니다.";
+        return false;
+      } finally {
+        // 중간에 멈춰도 그때까지 담은 것은 장바구니에 보이게 한다.
+        await this.refresh();
         this.model.isSaving = false;
       }
     }

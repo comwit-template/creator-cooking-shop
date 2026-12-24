@@ -41,7 +41,7 @@ export function DetailEditor({
   draft: ProductInput;
   onChange(draft: ProductInput): void;
 }) {
-  const { scenes, swatches, facts, table, notice } = draft.detail;
+  const { scenes, swatches, facts, table, notice, sponsor } = draft.detail;
   const [tableText, setTableText] = useState(() => tableToText(table));
   const update = (patch: Partial<ProductDetail>) =>
     onChange({ ...draft, detail: { ...draft.detail, ...patch } });
@@ -53,6 +53,17 @@ export function DetailEditor({
 
   return (
     <div className="space-y-8">
+      <TextField
+        label="광고 표시"
+        helperText="협찬을 받았거나 제휴로 수수료를 받는 상품이면 적어 주세요. 상품 이름 옆에 나옵니다."
+      >
+        <Input
+          value={sponsor}
+          maxLength={40}
+          placeholder="광고 · 제품을 받았어요"
+          onChange={(event) => update({ sponsor: event.target.value })}
+        />
+      </TextField>
       <Group title="큰 사진과 글">
         {scenes.map((scene, index) => (
           <div key={scene.image.url + index} className="flex gap-4">
@@ -160,8 +171,7 @@ export function DetailEditor({
                 onClick={() =>
                   update({
                     swatches: replace(swatches, index, {
-                      image:
-                        swatch.image === image.url ? undefined : image.url,
+                      image: swatch.image === image.url ? undefined : image.url,
                     }),
                   })
                 }
@@ -268,7 +278,9 @@ export function DetailEditor({
             value={tableText}
             onChange={(event) => {
               setTableText(event.target.value);
-              update({ table: { ...table, ...textToTable(event.target.value) } });
+              update({
+                table: { ...table, ...textToTable(event.target.value) },
+              });
             }}
           />
         </TextField>

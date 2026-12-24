@@ -22,7 +22,11 @@ export async function find() {
 export async function save(input: StorefrontInput) {
   const db = await getDb();
   await ensureUploaded(db, [
-    ...input.banners.map((banner) => banner.image),
+    ...input.banners.flatMap((banner) => [
+      banner.image,
+      ...(banner.mobileImage ? [banner.mobileImage] : []),
+    ]),
+    ...input.about.images,
     ...input.collections.flatMap((section) => section.image ?? []),
   ]);
   await db

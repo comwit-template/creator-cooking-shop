@@ -1,13 +1,18 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { useCart } from "@/services/app/state/cart";
 import { useCheckout } from "@/services/app/state/checkout";
 import { useUser } from "@/services/app/state/user";
+import { AddressSearch } from "@/lib/components/address-search";
 import { Button } from "@/lib/components/ui/button";
+import { Input } from "@/lib/components/ui/input";
+import { TextField } from "@/lib/components/ui/text-field";
+import { storefrontText as text } from "@/lib/ui-text";
 import { OrderLines } from "./order-lines";
 
-/** 견본 상점의 주문서. 배송지와 결제를 묻지 않고 이 브라우저에만 주문을 남긴다. */
+/** 견본 상점의 주문서. 적은 배송지는 어디에도 남기지 않고, 이 브라우저에만 주문을 남긴다. */
 export function SampleCheckout() {
   const router = useRouter();
   const shopper = useUser((s) => s.me.data);
@@ -22,34 +27,104 @@ export function SampleCheckout() {
   if (!cart.data) return null;
   if (!cart.data.items.length)
     return (
-      <div className="mx-auto max-w-xl space-y-5 px-5 py-12">
-        <Link href="/cart">장바구니로 돌아가기</Link>
-      </div>
+      <main className="ls-panel">
+        <h1 className="shop-page-title">주문서</h1>
+        <div className="shop-empty">
+          <p>담은 것이 없어요.</p>
+          <Button asChild>
+            <Link href="/recipes">레시피 보러 가기</Link>
+          </Button>
+        </div>
+      </main>
     );
   return (
-    <section className="mx-auto max-w-xl space-y-5 px-5 py-12">
-      <h1 className="text-display-sm">주문서</h1>
-      <OrderLines
-        items={cart.data.items}
-        shippingFee={cart.data.shippingFee}
-      />
-      <p className="rounded-card bg-muted p-4 text-body-sm">
-        견본 상점이라 실제로 결제되거나 배송되지 않아요. 주문은 이 브라우저에만
-        남아요.
-      </p>
-      <Button
-        className="w-full"
-        size="lg"
-        disabled={pending || cart.data.items.some((line) => !line.purchasable)}
-        onClick={async () => {
+    <main className="ls-panel">
+      <Link href="/cart" className="ls-link ls-back">
+        {text.cart}로 돌아가기
+      </Link>
+      <h1 className="shop-page-title">주문서</h1>
+      <OrderLines items={cart.data.items} shippingFee={cart.data.shippingFee} />
+      <form
+        className="ls-form"
+        onSubmit={async (event) => {
+          event.preventDefault();
           const id = await actions.placeSample();
           if (!id) return;
           router.replace("/account/orders/" + id);
           await cartActions.refresh();
         }}
       >
-        {cart.data.totalLabel} 견본 주문하기
-      </Button>
-    </section>
+        <h2>배송지</h2>
+        <AddressFields />
+        <Button
+          className="ls-wide"
+          type="submit"
+          disabled={
+            pending || cart.data.items.some((line) => !line.purchasable)
+          }
+        >
+          {cart.data.totalLabel} 견본 주문하기
+        </Button>
+        <p className="ls-note">
+          {text.sampleOrder} 적은 배송지는 저장하지 않아요.
+        </p>
+      </form>
+    </main>
+  );
+}
+
+function AddressFields() {
+  const [place, setPlace] = useState({ postalCode: "", address: "" });
+  const detail = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <TextField label="받는 분">
+        <Input name="name" autoComplete="off" placeholder="홍길동" />
+      </TextField>
+      <TextField label="연락처">
+        <Input
+          name="phone"
+          inputMode="tel"
+          autoComplete="off"
+          placeholder="010-0000-0000"
+        />
+      </TextField>
+      <div className="flex items-end gap-2">
+        <TextField label="우편번호" className="flex-1">
+          <Input
+            name="postalCode"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={5}
+            placeholder="00000"
+            value={place.postalCode}
+            onChange={(event) =>
+              setPlace({ ...place, postalCode: event.target.value })
+            }
+          />
+        </TextField>
+        <AddressSearch
+          onSelect={(value) => {
+            setPlace(value);
+            // 창이 닫히며 초점을 되돌린 다음에 상세 주소로 옮긴다.
+            window.setTimeout(() => detail.current?.focus(), 300);
+          }}
+        />
+      </div>
+      <TextField label="주소">
+        <Input
+          name="address"
+          autoComplete="off"
+          placeholder="도로명 주소"
+          value={place.address}
+          onChange={(event) =>
+            setPlace({ ...place, address: event.target.value })
+          }
+        />
+      </TextField>
+      <TextField label="상세 주소">
+        <Input ref={detail} name="detail" placeholder="동·호수, 층" />
+      </TextField>
+    </>
   );
 }

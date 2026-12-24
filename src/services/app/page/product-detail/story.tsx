@@ -7,9 +7,9 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
   if (!scenes.length && !facts.length && !table.rows.length && !notice)
     return null;
   return (
-    <div className="shop-story">
+    <div className="shop-story" data-scenes={scenes.length > 0 || undefined}>
       {scenes.map(({ image, title, text }, index) => (
-        <section key={image.url + index}>
+        <section key={image.url + index} className="ls-scene">
           <img
             src={image.url}
             width={image.width}
@@ -17,8 +17,10 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
             alt={title}
             loading="lazy"
           />
-          {title && <h2>{title}</h2>}
-          {text && <p>{text}</p>}
+          <div>
+            {title && <h2>{title}</h2>}
+            {text && <p>{text}</p>}
+          </div>
         </section>
       ))}
       {table.rows.length > 0 && (

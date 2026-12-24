@@ -6,7 +6,7 @@ import { read, write } from "./browser";
 import { sampleData } from "./catalog";
 
 const SHIPPING_FEE = 3000;
-const FREE_SHIPPING_FROM = 50000;
+const FREE_SHIPPING_FROM = 70000;
 const CART = "sample-shop:cart";
 const ORDERS = "sample-shop:orders";
 

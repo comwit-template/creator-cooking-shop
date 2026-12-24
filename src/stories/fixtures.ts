@@ -169,8 +169,10 @@ export const sampleStore = {
     createdLabel: product.createdLabel,
   })),
   categories: sampleData.categories,
+  recipes: sampleData.recipes.map(({ goods: _goods, ...recipe }) => recipe),
   storefront: {
     banners: sampleData.home.banners,
+    about: sampleData.home.about,
     collections: sampleData.home.collections.map(({ products, ...section }) => ({
       ...section,
       productIds: products.map((item) => item.id),

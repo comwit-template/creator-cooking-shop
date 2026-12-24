@@ -1,10 +1,11 @@
 import {
   HouseIcon,
-  SearchIcon,
-  ListIcon,
+  LayoutGridIcon,
   UserRoundIcon,
 } from "@comwit/ui/icons";
+import { ClapperboardIcon } from "lucide-react";
 import type { AppTab } from "@/lib/components/ui/tab-bar";
+import { storefrontText as text } from "@/lib/ui-text";
 
 /**
  * The single tab definition, passed to <AppShell tabs={APP_TABS}> in layout/client.tsx.
@@ -13,9 +14,9 @@ import type { AppTab } from "@/lib/components/ui/tab-bar";
  */
 export const APP_TABS: readonly AppTab[] = [
   { href: "/", label: "홈", icon: HouseIcon },
-  { href: "/products", label: "상품", icon: SearchIcon },
-  { href: "/cart", label: "장바구니", icon: ListIcon },
-  { href: "/account", label: "내 계정", icon: UserRoundIcon },
+  { href: "/recipes", label: text.recipes, icon: ClapperboardIcon },
+  { href: "/products", label: text.products, icon: LayoutGridIcon },
+  { href: "/account", label: "마이", icon: UserRoundIcon },
 ];
 
 /** Tab hrefs in order, for custom rules: appTransitions(APP_TAB_PATHS, { transitions }). */
