@@ -127,6 +127,12 @@
   font-variant-numeric: lining-nums;
 }
 
+/* 크림 바탕에서는 가는 글자가 흐려 보여 조금 두껍게 쓴다. */
+:is(.ls-section, .ls-about, .ls-used-in, .shop-product-info) :is(h1, h2),
+:is(.ls-page, .ls-panel, .shop-section, .shop-auth) .shop-page-title {
+  font-weight: 200;
+}
+
 /* 각진 모서리에 맞춰 유리의 반사와 테를 걷어 낸다. */
 .glass {
   --glass-rim: inset 0 0 0 1px rgb(241 233 216 / 0.1);
@@ -138,6 +144,10 @@
   background: none;
   box-shadow: none;
   backdrop-filter: none;
+}
+/* 영상 위에서는 비치지 않게, 글 위로 내려오면 글자와 겹쳐 읽히지 않게 바탕을 둔다. */
+[data-slot="floating-back-button"] .glass {
+  background: rgb(35 39 26 / 0.86);
 }
 [data-slot="bottom-nav"] {
   --foreground: #f1e9d8;
@@ -1459,11 +1469,13 @@
     font-size: 27px;
   }
   .ls-film {
-    --cell: clamp(300px, calc(100svh - 54px - 74px - 244px), 600px);
+    --cell: clamp(300px, calc(100svh - 54px - 74px - 262px), 600px);
     --side: 0.8;
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     justify-content: space-between;
+    min-height: calc(100svh - 54px);
     padding-bottom: 28px;
   }
   .ls-reel {

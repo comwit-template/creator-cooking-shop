@@ -1,4 +1,5 @@
 "use client";
+import { commerceText } from "@/lib/ui-text";
 import { useOrders } from "@/services/app/state/orders";
 import { Button } from "@/lib/components/ui/button";
 import { Alert } from "@/lib/components/ui/alert";
@@ -47,7 +48,9 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
             <div>
               <h2>{item.name}</h2>
               <p>
-                {item.optionLabel} · {item.quantity}개
+                {item.optionLabel !== commerceText.defaultOption &&
+                  `${item.optionLabel} · `}
+                {item.quantity}개
               </p>
               <strong>{item.priceLabel}</strong>
             </div>

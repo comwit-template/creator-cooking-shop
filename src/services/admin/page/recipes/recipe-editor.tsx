@@ -225,7 +225,7 @@ function Form({
             key={index}
             className="flex gap-4 rounded-card border border-border p-3"
           >
-            <div className="w-24 shrink-0 space-y-2">
+            <div className="w-32 shrink-0 space-y-2">
               <img
                 src={item.image.thumb ?? item.image.url}
                 width={item.image.width}
@@ -234,7 +234,7 @@ function Form({
                 className="aspect-[9/16] w-full object-cover"
               />
               <ImageField
-                label={`${index + 1}단계 사진 바꾸기`}
+                label={`${index + 1}단계 사진`}
                 onImage={(image) => step(index, { image })}
               />
             </div>
