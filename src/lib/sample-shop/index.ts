@@ -4,4 +4,9 @@ export {
   sampleRecipes,
   sampleStorefront,
 } from "./catalog";
-export { sampleCart, sampleOrders, sampleUser } from "./visitor";
+export {
+  sampleCart,
+  sampleOrders,
+  sampleShipping,
+  sampleUser,
+} from "./visitor";

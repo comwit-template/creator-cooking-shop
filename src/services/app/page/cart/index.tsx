@@ -7,6 +7,7 @@ import { DetailScreen } from "@/lib/components/ui/app-screen";
 import { Button } from "@/lib/components/ui/button";
 import { Alert } from "@/lib/components/ui/alert";
 import { formatMoney } from "@/lib/commerce";
+import { sampleShipping } from "@/lib/sample-shop";
 import { sampleShop } from "@/lib/shop-mode";
 import { commerceText, storefrontText as text } from "@/lib/ui-text";
 import { useHydrated } from "@/services/app/_components/use-hydrated";
@@ -51,7 +52,7 @@ function CartItems({ userId }: { userId: string }) {
   if (!cart.items.length)
     return (
       <div className="shop-empty">
-        <p>아직 담은 것이 없어요.</p>
+        <p>장바구니가 비어 있습니다.</p>
         <Button asChild>
           <Link href="/recipes">레시피 보러 가기</Link>
         </Button>
@@ -64,7 +65,7 @@ function CartItems({ userId }: { userId: string }) {
         {cart.items.map((item) => (
           <li key={item.skuId}>
             {item.image && (
-              <Link href={`/products/${item.productId}`}>
+              <Link href={`/products/${item.productId}`} aria-label={item.name}>
                 <img
                   src={item.image.thumb ?? item.image.url}
                   width={item.image.width}
@@ -81,7 +82,9 @@ function CartItems({ userId }: { userId: string }) {
                 <p>{item.optionLabel}</p>
               )}
               {!item.purchasable && (
-                <p className="text-destructive">품절이라 주문할 수 없어요</p>
+                <p className="text-destructive">
+                  {item.available ? `남은 수량 ${item.available}개` : "품절"}
+                </p>
               )}
               <QuantityStepper
                 label={item.name}
@@ -106,9 +109,10 @@ function CartItems({ userId }: { userId: string }) {
           </li>
         ))}
       </ul>
+      {sampleShop && <p className="ls-note">{sampleShipping}</p>}
       <dl className="ls-sum">
         <div>
-          <dt>상품</dt>
+          <dt>상품 금액</dt>
           <dd>{formatMoney(cart.subtotal)}</dd>
         </div>
         <div>
@@ -116,17 +120,17 @@ function CartItems({ userId }: { userId: string }) {
           <dd>{cart.shippingFee ? formatMoney(cart.shippingFee) : "무료"}</dd>
         </div>
         <div>
-          <dt>모두</dt>
+          <dt>합계</dt>
           <dd>{cart.totalLabel}</dd>
         </div>
       </dl>
       {state.busy || cart.items.some((item) => !item.purchasable) ? (
         <Button className="ls-wide" disabled>
-          주문하기
+          주문서 작성
         </Button>
       ) : (
         <Button className="ls-wide" asChild>
-          <Link href="/checkout">주문하기</Link>
+          <Link href="/checkout">주문서 작성</Link>
         </Button>
       )}
       {sampleShop && <p className="ls-note">{text.sampleOrder}</p>}

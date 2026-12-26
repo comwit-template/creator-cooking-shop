@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
-import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "lucide-react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PauseIcon,
+  PlayIcon,
+} from "lucide-react";
 import { Button } from "@/lib/components/ui/button";
 import { timecode, type RecipeView } from "@/lib/commerce";
 import { storefrontText as text } from "@/lib/ui-text";
@@ -123,7 +128,10 @@ export function Film({ recipes }: { recipes: RecipeView[] }) {
 
       <div className="ls-film-title">
         <h1 key={recipe.id}>{recipe.title}</h1>
-        <p>{recipe.summary}</p>
+        <p className="ls-film-meta">
+          총 {recipe.minutes}분 · {recipe.servings}인분
+        </p>
+        {recipe.summary && <p className="ls-film-summary">{recipe.summary}</p>}
         <Link href={`/recipes/${recipe.id}`} className="ls-button">
           {text.watch}
         </Link>
@@ -135,12 +143,12 @@ export function Film({ recipes }: { recipes: RecipeView[] }) {
             timecode(step.at)
           ) : (
             <>
-              {recipe.minutes}
-              <small>분</small>
+              {recipe.steps.length}
+              <small>단계</small>
             </>
           )}
         </p>
-        <p>{step ? step.title : `${recipe.servings}인분`}</p>
+        {step && <p>{step.title}</p>}
         {count > 1 && (
           <div className="ls-film-turn">
             <Button
@@ -163,7 +171,10 @@ export function Film({ recipes }: { recipes: RecipeView[] }) {
         )}
       </div>
 
-      <ul className="ls-film-goods" aria-label={`${recipe.title}에 쓴 것`}>
+      <ul
+        className="ls-film-goods"
+        aria-label={`${recipe.title}에 쓴 도구와 재료`}
+      >
         {recipe.goods.slice(0, 4).map((good) => (
           <li
             key={recipe.id + good.id}

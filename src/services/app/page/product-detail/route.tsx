@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import ProductDetail from "./index";
 
 /**
@@ -9,6 +9,12 @@ import ProductDetail from "./index";
  * Cache Components 프리렌더에서 suspend 하므로 라우트가 상세 뼈대 fallback 의 Suspense 로 감싼다.
  */
 export function ProductDetailRoute() {
+  // 화면 전환 중 다른 상세 페이지의 [id]로 다시 조회하지 않는다.
+  const pathname = usePathname();
   const { id } = useParams<{ id?: string }>();
-  return <ProductDetail productId={id} />;
+  return (
+    <ProductDetail
+      productId={pathname.startsWith("/products/") ? id : undefined}
+    />
+  );
 }

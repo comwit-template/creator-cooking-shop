@@ -25,26 +25,26 @@ export const recipes: SampleRecipe[] = [
   {
     id: "tomato-eggs",
     title: "토마토 달걀 냄비",
-    summary: "토마토 한 병을 졸이고 달걀 네 개를 깨 넣어요.",
+    summary: "홀 토마토 한 병을 졸인 소스에 달걀 네 개를 익혀요.",
     minutes: 25,
     servings: 2,
     steps: [
       {
         at: 12,
         title: "양파와 마늘을 얇게",
-        text: "양파 반 개와 마늘 세 쪽을 결대로 얇게 썰어요. 얇을수록 빨리 달아져요.",
+        text: "양파 반 개는 결대로 얇게 썰고 마늘 3쪽은 편으로 썰어요.",
         goods: ["cutting-board", "kitchen-knife"],
       },
       {
         at: 58,
         title: "오일에 천천히 볶기",
-        text: "약한 불에 오일을 넉넉히 두르고 양파가 투명해질 때까지 저어요.",
+        text: "냄비에 올리브 오일을 넉넉히 두르고 양파와 마늘을 약한 불에서 볶아요. 양파가 투명해질 때까지 저어요.",
         goods: ["shallow-pot", "olive-oil", "wood-spoon"],
       },
       {
         at: 145,
         title: "토마토를 붓고 으깨기",
-        text: "한 병을 다 붓고 스푼으로 으깨요. 소금을 두 꼬집 넣고 십 분쯤 졸여요.",
+        text: "홀 토마토 한 병을 붓고 스푼으로 으깨요. 소금 두 꼬집을 넣고 10분쯤 졸여요.",
         goods: ["tomato-jar", "sea-salt", "wood-spoon"],
       },
       {
@@ -55,8 +55,8 @@ export const recipes: SampleRecipe[] = [
       },
       {
         at: 338,
-        title: "후추를 뿌려 냄비째",
-        text: "흰자가 익으면 불을 끄고 후추와 오일을 둘러요. 빵과 함께 먹어요.",
+        title: "후추와 오일로 마무리하기",
+        text: "흰자가 익으면 불을 끄고 후추를 뿌리고 오일을 둘러요. 빵과 함께 먹어요.",
         goods: ["black-pepper", "olive-oil"],
       },
     ],
@@ -71,14 +71,14 @@ export const recipes: SampleRecipe[] = [
   {
     id: "lemon-chicken",
     title: "레몬 팬 치킨",
-    summary: "닭다리를 껍질부터 굽고 레몬으로 끝내요.",
+    summary: "닭다리를 껍질부터 굽고 팬에 고인 기름과 레몬즙을 끼얹어요.",
     minutes: 40,
     servings: 2,
     steps: [
       {
         at: 10,
-        title: "소금은 높은 데서",
-        text: "물기를 닦은 닭다리에 소금을 고르게 뿌리고 십 분 둬요.",
+        title: "닭다리에 밑간하기",
+        text: "물기를 닦은 닭다리에 소금을 고르게 뿌리고 10분 둬요.",
         goods: ["sea-salt", "cutting-board"],
       },
       {
@@ -101,8 +101,8 @@ export const recipes: SampleRecipe[] = [
       },
       {
         at: 352,
-        title: "오 분 쉬었다가",
-        text: "불을 끄고 오 분 둔 뒤 후추를 부수어 올려요.",
+        title: "불을 끄고 5분 두기",
+        text: "불을 끄고 5분 뒤 후추를 부수어 올려요.",
         goods: ["black-pepper", "iron-pan"],
       },
     ],
@@ -116,20 +116,20 @@ export const recipes: SampleRecipe[] = [
   {
     id: "lotus-pot-rice",
     title: "연근 솥밥",
-    summary: "뚜껑을 열 때까지 아무것도 안 해도 되는 밥이에요.",
+    summary: "불린 쌀 위에 연근을 얇게 썰어 올리고 밥을 지어요.",
     minutes: 45,
     servings: 3,
     steps: [
       {
         at: 8,
         title: "쌀을 씻어 불리기",
-        text: "물이 맑아질 때까지 세 번 씻고 이십 분 불려요. 앞치마도 지금 둘러요.",
+        text: "쌀 2컵을 물이 맑아질 때까지 세 번 씻고 20분간 불려요.",
         goods: ["linen-apron"],
       },
       {
         at: 66,
         title: "연근을 얇고 둥글게",
-        text: "껍질을 벗긴 연근을 3mm쯤으로 썰어요.",
+        text: "껍질을 벗긴 연근을 3mm 두께로 썰어요.",
         goods: ["kitchen-knife", "cutting-board"],
       },
       {
@@ -141,7 +141,7 @@ export const recipes: SampleRecipe[] = [
       {
         at: 215,
         title: "끓이고 뜸 들이기",
-        text: "김이 오르면 약한 불로 십이 분, 불을 끄고 십 분 더 둬요.",
+        text: "김이 오르면 약한 불로 12분 더 익히고 불을 끈 뒤 10분간 뜸을 들여요.",
         goods: ["rice-pot"],
       },
       {
@@ -160,14 +160,14 @@ export const recipes: SampleRecipe[] = [
   {
     id: "butter-mushroom-noodles",
     title: "버섯 간장버터 국수",
-    summary: "버섯을 구운 팬에 면까지 넣고 끝내요.",
+    summary: "느타리버섯을 구운 팬에 간장과 버터를 넣고 우동 면을 버무려요.",
     minutes: 15,
     servings: 1,
     steps: [
       {
         at: 9,
         title: "버섯은 손으로",
-        text: "느타리버섯을 결대로 찢어요. 칼로 썬 것보다 잘 구워져요.",
+        text: "느타리버섯 한 줌을 결대로 찢어요.",
         goods: ["cutting-board"],
       },
       {
@@ -179,7 +179,7 @@ export const recipes: SampleRecipe[] = [
       {
         at: 112,
         title: "버터와 간장",
-        text: "불을 줄이고 버터를 녹인 뒤 간장을 팬 가장자리로 둘러요.",
+        text: "불을 줄이고 버터 20g을 녹인 뒤 간장 한 숟갈을 팬 가장자리로 둘러요.",
         goods: ["iron-pan"],
       },
       {
@@ -206,7 +206,7 @@ export const recipes: SampleRecipe[] = [
   {
     id: "butter-clams",
     title: "바지락 버터찜",
-    summary: "바지락이 입을 벌리면 다 됐어요.",
+    summary: "마늘 향을 낸 오일에 바지락을 쪄서 버터와 쪽파를 더해요.",
     minutes: 15,
     servings: 2,
     steps: [
@@ -224,7 +224,7 @@ export const recipes: SampleRecipe[] = [
       },
       {
         at: 96,
-        title: "뚜껑 덮고 사 분",
+        title: "뚜껑 덮고 4분 찌기",
         text: "바지락을 넣고 뚜껑을 덮어요. 국물은 저절로 생겨요.",
         goods: ["shallow-pot"],
       },
@@ -251,20 +251,20 @@ export const recipes: SampleRecipe[] = [
   {
     id: "leek-oil-tofu",
     title: "파기름 두부",
-    summary: "두부 한 모와 파 한 줌이면 되는 저녁이에요.",
+    summary: "노릇하게 구운 두부에 파기름과 간장을 끓여 끼얹어요.",
     minutes: 20,
     servings: 2,
     steps: [
       {
         at: 11,
         title: "두껍게 썰고 물기 빼기",
-        text: "두부를 2cm로 썰어 키친타월에 십 분 올려 둬요.",
+        text: "두부를 2cm로 썰어 키친타월에 10분 올려 둬요.",
         goods: ["kitchen-knife", "cutting-board"],
       },
       {
         at: 63,
         title: "한 면씩 노릇하게",
-        text: "오일을 두른 팬에 올리고 한 면에 사 분씩 구워요.",
+        text: "오일을 두른 팬에 올리고 한 면에 4분씩 구워요.",
         goods: ["iron-pan", "olive-oil", "turner"],
       },
       {

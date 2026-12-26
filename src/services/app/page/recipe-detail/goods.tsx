@@ -18,22 +18,26 @@ export function GoodRow({ good }: { good: RecipeGood }) {
   const owned = have.includes(good.id);
   return (
     <li className="ls-good" data-off={owned || !sku || undefined}>
-      <Link href={`/products/${good.id}`}>
-        {good.image && (
+      {good.image && (
+        <Link href={`/products/${good.id}`} aria-label={good.name}>
           <img
             src={good.image.thumb ?? good.image.url}
             width={good.image.width}
             height={good.image.height}
             alt=""
           />
-        )}
-      </Link>
+        </Link>
+      )}
       <div>
         <Link href={`/products/${good.id}`}>{good.name}</Link>
         <span>{sku ? formatMoney(sku.price) : good.priceLabel}</span>
         {good.sponsor && <small>{good.sponsor}</small>}
         {good.skus.length > 1 && !owned && (
-          <div className="ls-picks" role="group" aria-label={`${good.name} 옵션`}>
+          <div
+            className="ls-picks"
+            role="group"
+            aria-label={`${good.name} 옵션`}
+          >
             {good.skus.map((item) => (
               <Button
                 key={item.id}
@@ -44,6 +48,7 @@ export function GoodRow({ good }: { good: RecipeGood }) {
                 onClick={() => actions.choose(good.id, item.id)}
               >
                 {item.optionLabel}
+                {!item.buyable && " · 품절"}
               </Button>
             ))}
           </div>
@@ -55,7 +60,7 @@ export function GoodRow({ good }: { good: RecipeGood }) {
           size="none"
           role="switch"
           aria-checked={!owned}
-          aria-label={`${good.name} ${text.take}`}
+          aria-label={`${good.name} ${text.take}${owned ? " · 집에 있어요" : ""}`}
           className="ls-take"
           onClick={() => actions.toggleHave(good.id)}
         >

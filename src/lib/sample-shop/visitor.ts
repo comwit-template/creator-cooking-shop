@@ -7,6 +7,7 @@ import { sampleData } from "./catalog";
 
 const SHIPPING_FEE = 3000;
 const FREE_SHIPPING_FROM = 70000;
+export const sampleShipping = `배송비 ${formatMoney(SHIPPING_FEE)} · ${formatMoney(FREE_SHIPPING_FROM)} 이상 무료`;
 const CART = "sample-shop:cart";
 const ORDERS = "sample-shop:orders";
 
@@ -132,12 +133,12 @@ export const sampleOrders: CustomerOrdersAPI & {
       expiresLabel: "",
       subtotalLabel: formatMoney(cart.subtotal),
       shippingFee: cart.shippingFee,
-      shippingLabel: formatMoney(cart.shippingFee),
+      shippingLabel: cart.shippingFee ? formatMoney(cart.shippingFee) : "무료",
       address: {
         name: "",
         phone: "",
         postalCode: "",
-        address: "견본 주문은 배송하지 않아요.",
+        address: "배송지 정보는 저장하지 않습니다.",
         detail: "",
         memo: "",
       },

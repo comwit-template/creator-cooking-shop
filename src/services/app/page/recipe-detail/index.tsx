@@ -171,6 +171,9 @@ function AddBar({ recipe }: { recipe: RecipeView }) {
   }));
   const me = useUser((s) => s.me.data);
   const picked = pickGoods(recipe.goods, have, chosen);
+  const soldOut = recipe.goods.filter(
+    (good) => !good.skus.some((sku) => sku.buyable),
+  ).length;
   const key = picked.map(({ sku }) => sku.id).join();
   // 담은 뒤에 고른 것이 바뀌면 다시 담을 수 있게 돌아온다.
   const [addedKey, setAddedKey] = useState<string>();
@@ -183,16 +186,20 @@ function AddBar({ recipe }: { recipe: RecipeView }) {
           text.added
         ) : picked.length ? (
           <>
-            {picked.length}개{" "}
+            선택 {picked.length}개{" "}
             <b>
               {formatMoney(picked.reduce((sum, { sku }) => sum + sku.price, 0))}
             </b>
           </>
+        ) : soldOut === recipe.goods.length ? (
+          "모든 상품이 품절입니다."
+        ) : soldOut ? (
+          `집에 있어요 ${recipe.goods.length - soldOut}개 · 품절 ${soldOut}개`
         ) : (
-          "모두 집에 있네요"
+          "모두 ‘집에 있어요’로 표시했습니다."
         )}
       </p>
-      {!me ? (
+      {!me && picked.length ? (
         <Button asChild className="ls-button">
           <Link href="/login">로그인하고 담기</Link>
         </Button>

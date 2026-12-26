@@ -23,7 +23,10 @@ export function HomeContent({ newArrivals }: { newArrivals: ReactNode }) {
           <nav aria-label={text.categories} className="shop-categories">
             <Link href="/products">{text.allCategories}</Link>
             {home.categories.map((category) => (
-              <Link key={category.id} href={`/products?category=${category.id}`}>
+              <Link
+                key={category.id}
+                href={`/products?category=${category.id}`}
+              >
                 {category.name}
               </Link>
             ))}
@@ -116,16 +119,21 @@ function About({ about }: { about: StorefrontView["about"] }) {
           </nav>
         )}
       </div>
-      {about.images.map((image) => (
-        <img
-          key={image.url}
-          src={image.url}
-          width={image.width}
-          height={image.height}
-          alt=""
-          loading="lazy"
-        />
-      ))}
+      {[0, 1].map((slot) => {
+        const image = about.images[slot];
+        return image ? (
+          <img
+            key={slot}
+            src={image.url}
+            width={image.width}
+            height={image.height}
+            alt=""
+            loading="lazy"
+          />
+        ) : (
+          <span key={slot} className="ls-photo-slot" aria-hidden="true" />
+        );
+      })}
     </section>
   );
 }

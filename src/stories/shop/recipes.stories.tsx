@@ -39,7 +39,7 @@ export const List: Story = {
   ),
 };
 export const Watch: Story = {
-  name: "보면서 담기",
+  name: "레시피와 상품",
   render: () => watch(recipe.id),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -48,9 +48,9 @@ export const Watch: Story = {
     // 이 브라우저에 남은 이전 상태와 상관없이 켜진 채로 시작한다.
     if (owned.getAttribute("aria-checked") === "false")
       await userEvent.click(owned);
-    await canvas.findByText(`${total}개`);
+    await canvas.findByText(`선택 ${total}개`);
     await userEvent.click(owned);
-    await canvas.findByText(`${total - 1}개`);
+    await canvas.findByText(`선택 ${total - 1}개`);
     await userEvent.click(canvas.getByRole("button", { name: "한 번에 담기" }));
     await waitFor(() =>
       expect(cart.setQuantity).toHaveBeenCalledTimes(total - 1),

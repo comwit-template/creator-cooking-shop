@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/lib/commerce";
 import { commerceText } from "@/lib/ui-text";
 import { useOrders } from "@/services/app/state/orders";
 import { Button } from "@/lib/components/ui/button";
@@ -52,14 +53,14 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
                   `${item.optionLabel} · `}
                 {item.quantity}개
               </p>
-              <strong>{item.priceLabel}</strong>
+              <strong>{formatMoney(item.unitPrice * item.quantity)}</strong>
             </div>
           </li>
         ))}
       </ul>
       <dl className="ls-sum">
         <div>
-          <dt>상품</dt>
+          <dt>상품 금액</dt>
           <dd>{order.subtotalLabel}</dd>
         </div>
         <div>
@@ -82,7 +83,7 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
           </div>
         )}
         <div>
-          <dt>모두</dt>
+          <dt>합계</dt>
           <dd>{order.totalLabel}</dd>
         </div>
       </dl>

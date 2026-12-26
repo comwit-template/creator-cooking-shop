@@ -106,7 +106,7 @@ export function Purchase({
       {added && !mobile && <Added />}
       {!me ? (
         <Button asChild>
-          <Link href="/login">로그인하고 구매하기</Link>
+          <Link href="/login">로그인 후 담기</Link>
         </Button>
       ) : (
         <div className="shop-purchase-actions">
@@ -115,10 +115,10 @@ export function Purchase({
             disabled={blocked}
             onClick={() => void submit(false)}
           >
-            장바구니
+            장바구니 담기
           </Button>
           <Button disabled={blocked} onClick={() => void submit(true)}>
-            구매하기
+            담고 장바구니 보기
           </Button>
         </div>
       )}
@@ -133,7 +133,7 @@ export function Purchase({
             ? "품절"
             : product.skus.length > 1
               ? "옵션 선택"
-              : "구매하기"}
+              : "수량 선택"}
         </Button>
       </div>
       <BottomSheet open={open} onOpenChange={setOpen}>

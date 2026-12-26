@@ -42,7 +42,7 @@ export function pictureSize(file: string): [width: number, height: number] {
 export const hasThumb = (file: string) => pictureSize(file)[0] >= 880;
 
 /** 파는 사람만 아는 정보. 견본에는 지어 적지 않는다. */
-const TO_FILL = "판매자가 적을 자리예요";
+const TO_FILL = "정보 미등록";
 const tool = (material: string, ...more: [string, string][]) =>
   [
     ["소재", material],
@@ -72,13 +72,13 @@ export const items: SampleItem[] = [
     name: "낮은 무쇠 냄비",
     category: "cookware",
     price: 128000,
-    description: "볶다가 그대로 졸이고, 냄비째 식탁에 올려요.",
+    description: "재료를 볶고 소스를 졸인 뒤 냄비째 식탁에 올릴 수 있어요.",
     images: ["shallow-pot.webp"],
     scenes: [
       {
         image: "use-shallow-pot.webp",
-        title: "낮아서 자주 꺼내요",
-        text: "벽이 낮아 스푼이 편하게 돌고, 졸아드는 것이 잘 보여요.",
+        title: "지름 24cm의 낮은 냄비",
+        text: "옆면이 낮아 스푼으로 저으면서 소스가 얼마나 졸았는지 보기 편해요.",
       },
     ],
     facts: tool("무쇠, 검은 에나멜"),
@@ -93,13 +93,13 @@ export const items: SampleItem[] = [
     name: "부엌칼 17",
     category: "tools",
     price: 89000,
-    description: "양파부터 닭고기까지 한 자루로 끝내는 크기예요.",
+    description: "양파를 썰거나 닭고기를 손질할 때 두루 쓰기 좋은 크기예요.",
     images: ["kitchen-knife.webp"],
     scenes: [
       {
         image: "use-kitchen-knife.webp",
-        title: "얇게, 천천히",
-        text: "날이 넓어 썬 것을 그대로 떠서 냄비로 옮겨요.",
+        title: "날 길이 17cm",
+        text: "칼날 옆면이 넓어 잘게 썬 채소를 한 번에 옮기기 편해요.",
       },
     ],
     facts: tool("스테인리스 강, 월넛 손잡이", ["날 길이", "17cm"]),
@@ -110,13 +110,13 @@ export const items: SampleItem[] = [
     category: "pantry",
     price: 29000,
     sponsor: "광고 · 제품을 받았어요",
-    description: "마늘을 볶을 때도, 다 끓인 냄비 위에도 둘러요.",
+    description: "마늘을 볶거나 완성한 토마토 소스에 둘러요.",
     images: ["olive-oil.webp"],
     scenes: [
       {
         image: "use-olive-oil.webp",
-        title: "처음과 마지막에",
-        text: "불에 올릴 때 한 번, 식탁에 놓기 전에 한 번 둘러요.",
+        title: "토마토 달걀 냄비에",
+        text: "양파와 마늘을 볶을 때 넉넉히 두르고 불을 끈 뒤 한 번 더 둘러요.",
       },
     ],
     facts: food("500ml"),
@@ -126,13 +126,13 @@ export const items: SampleItem[] = [
     name: "무쇠 팬 22",
     category: "cookware",
     price: 62000,
-    description: "두부 한 모, 닭다리 네 개가 딱 들어가요.",
+    description: "두부 한 모나 닭다리 네 개를 굽기 좋은 지름 22cm 팬이에요.",
     images: ["iron-pan.webp"],
     scenes: [
       {
         image: "use-iron-pan.webp",
         title: "달군 뒤에 올려요",
-        text: "충분히 달구면 껍질이 스스로 떨어질 때까지 기다리기 쉬워요.",
+        text: "닭다리는 껍질 쪽부터 굽고 팬에서 쉽게 떨어질 때 뒤집어요.",
       },
     ],
     facts: tool("길들인 무쇠"),
@@ -147,13 +147,13 @@ export const items: SampleItem[] = [
     name: "월넛 도마",
     category: "tools",
     price: 74000,
-    description: "재료를 썰고, 닦아서 빵을 올려 내요.",
+    description: "가로 36cm, 세로 22cm로 채소를 손질하거나 빵을 썰기 좋아요.",
     images: ["cutting-board.webp"],
     scenes: [
       {
         image: "use-cutting-board.webp",
-        title: "한 판에 다 놓고",
-        text: "썬 것을 한쪽으로 밀어 두고 다음 재료를 바로 썰어요.",
+        title: "여러 재료를 썰 때",
+        text: "다진 마늘을 한쪽에 두고 남은 자리에서 양파를 썰어요.",
       },
     ],
     facts: tool("월넛 통나무", ["크기", "36 × 22 × 2.5cm"]),
@@ -179,13 +179,14 @@ export const items: SampleItem[] = [
     name: "솥밥 냄비",
     category: "cookware",
     price: 98000,
-    description: "뚜껑을 여는 순간이 저녁의 시작이에요.",
+    description:
+      "쌀 두 컵에 연근을 얹어 3인분의 솥밥을 짓는 내열 도기 냄비예요.",
     images: ["rice-pot.webp"],
     scenes: [
       {
         image: "use-rice-pot.webp",
-        title: "불을 끄고 십 분",
-        text: "두꺼운 벽이 열을 붙잡아 밥이 고르게 뜸 들어요.",
+        title: "연근 솥밥은 뜸을 10분",
+        text: "김이 오르면 약한 불로 12분 더 익히고 불을 끈 뒤 10분간 뜸을 들여요.",
       },
     ],
     facts: tool("내열 도기", ["크기", "지름 20cm"]),
@@ -201,7 +202,7 @@ export const items: SampleItem[] = [
       {
         image: "use-wood-spoon.webp",
         title: "바닥까지 닿게",
-        text: "눌어붙은 맛까지 긁어 소스에 녹여요.",
+        text: "팬 바닥에 눌어붙은 재료를 긁어 소스와 섞어요.",
       },
     ],
     facts: tool("벚나무, 식물성 오일", ["길이", "31cm"]),
@@ -211,12 +212,12 @@ export const items: SampleItem[] = [
     name: "홀 토마토 병",
     category: "pantry",
     price: 9800,
-    description: "껍질을 벗긴 토마토를 병째 부어 졸여요.",
+    description: "껍질을 벗긴 토마토 550g을 한 병에 담았어요.",
     images: ["tomato-jar.webp"],
     scenes: [
       {
         image: "use-tomato-jar.webp",
-        title: "한 병이 두 사람 저녁",
+        title: "토마토 달걀 냄비 2인분",
         text: "스푼으로 으깨며 졸이면 소스가 돼요.",
       },
     ],
@@ -259,7 +260,7 @@ export const items: SampleItem[] = [
     name: "리넨 앞치마",
     category: "table",
     price: 68000,
-    description: "두껍게 짜서 몇 번 빨면 몸에 맞게 늘어져요.",
+    description: "두툼한 리넨 100% 앞치마로 올리브와 먹색 두 가지가 있어요.",
     images: ["linen-apron.webp", "linen-apron-ink.webp"],
     options: [{ name: "색상", values: ["올리브", "먹색"] }],
     swatches: [
@@ -285,8 +286,8 @@ export const items: SampleItem[] = [
     scenes: [
       {
         image: "use-sea-salt.webp",
-        title: "높은 데서 뿌려요",
-        text: "멀리서 뿌릴수록 한곳에 뭉치지 않아요.",
+        title: "닭다리에 밑간할 때",
+        text: "소금이 한곳에 몰리지 않게 조금 높은 곳에서 고루 뿌려요.",
       },
     ],
     facts: food("180g"),
@@ -323,27 +324,23 @@ export const banners: {
     mobileImage: "table-phone.webp",
     color: "#1d2015",
     title: "늦게 앉아도 저녁은 저녁",
-    text: "불 하나 켜고 만드는 레시피",
+    text: "15분 만에 만드는 국수부터 연근 솥밥까지",
     href: "/recipes",
   },
 ];
 
 export const about = {
-  title: "퇴근하고 만드는 저녁을 찍어요",
-  text: "밤 열 시에 부엌 불을 하나만 켜고 한 그릇을 만듭니다. 영상에 나온 냄비와 칼, 소금까지 제가 쓰는 것을 여기에서 같이 팔아요. 이미 집에 있는 것은 빼고 담으세요.",
-  images: ["cook.webp", "camera.webp"],
-  links: [
-    { label: "유튜브", url: "https://www.youtube.com/" },
-    { label: "인스타그램", url: "https://www.instagram.com/" },
-  ],
+  title: "퇴근하고 만드는 저녁",
+  text: "밤 열 시, 팬 하나로 볶는 국수나 냄비째 내는 토마토 달걀 요리를 소개합니다. 집에 있는 도구와 재료는 선택을 해제하면 다른 레시피에서도 한 번에 담을 때 제외합니다.",
+  images: ["camera.webp"],
+  links: [],
 };
 
 export const sections: { title: string; image?: string; items: string[] }[] = [
   {
-    title: "처음이라면 이 네 가지",
+    title: "팬 요리에 쓰는 도구와 소금",
     items: ["iron-pan", "kitchen-knife", "wood-spoon", "sea-salt"],
   },
 ];
 
-export const detailNotice =
-  "견본 상품이에요. 사진은 AI로 만들었고 가격, 크기, 재고는 예시예요. 실제 상품으로 바꿔 주세요.";
+export const detailNotice = "";

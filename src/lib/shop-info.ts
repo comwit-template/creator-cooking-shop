@@ -3,7 +3,7 @@ export const shopInfo = {
   name: "Late Supper",
   /** 검색 결과와 공유 미리보기에 나오는 한 문장. */
   description:
-    "밤 열 시에 만드는 저녁. 레시피를 보면서 쓰는 도구와 재료를 바로 담으세요.",
+    "밤 열 시에 만드는 저녁. 조리 순서를 보며 집에 없는 도구와 재료만 한 번에 담을 수 있습니다.",
   company: "레이트서퍼",
   owner: "홍길동",
   businessNumber: "000-00-00000",

@@ -58,3 +58,20 @@ it("leaves out the film, banners and introduction when there is nothing to show"
   expect(html).not.toContain("<img");
   expect(html).toContain('data-testid="products"');
 });
+
+it("keeps the introduction photo slots when adding and removing a photo", () => {
+  const home = sampleData.home;
+  state.recipes = [];
+  for (const count of [0, 1, 2, 1, 0]) {
+    const images = sampleData.products
+      .slice(0, count)
+      .map((item) => item.images[0]);
+    state.home = { ...home, about: { ...home.about, images } };
+    const about = render().split('class="ls-about"')[1].split("</section>")[0];
+    expect(
+      about.match(/class="ls-photo-slot" aria-hidden="true"/g) ?? [],
+    ).toHaveLength(2 - count);
+    expect(about.match(/<img/g) ?? []).toHaveLength(count);
+    for (const image of images) expect(about).toContain(image.url);
+  }
+});
